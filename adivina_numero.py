@@ -5,6 +5,10 @@ def jugar(numero_random, maximo):
 
     while True:
         try:
+            if intentos == 10:
+                print("Perdiste 😢: Has llegado a los 10 intentos")
+                break 
+
             numero = int(input("\n Tu intento: "))
             
             if 1 > numero or numero > maximo:
@@ -12,7 +16,7 @@ def jugar(numero_random, maximo):
                 continue
 
             intentos += 1
-        
+
             if numero > numero_random:
                 print("\n El número secreto es más bajo 📉")
                 print(f"\n Intento {intentos}")
@@ -26,32 +30,34 @@ def jugar(numero_random, maximo):
                 print(f"\n El número secreto era {numero_random}")
                 print(f"\n Lo acertaste en {intentos} intentos")
                 break
-
-            if intentos > 10:
-                print("Perdiste 😢: Has superado los 10 intentos")
-                
+   
         except ValueError:
             print("\n Error ❌ : Ingrese un número nuevamente")
 
 while True:
-    try:
-        print("\n" + "=" * 40)
-        print("🎯 ADIVINA EL NÚMERO 🎯")
-        print("=" * 40)
+    
+    while True:
+        try:
+            print("\n" + "=" * 40)
+            print("🎯 ADIVINA EL NÚMERO 🎯")
+            print("=" * 40)
 
-        print("\nSeleccione una dificultad:\n")
-        print("1️⃣  Fácil   (1 - 50)")
-        print("2️⃣  Normal  (1 - 100)")
-        print("3️⃣  Difícil (1 - 500)")
-        
-        dificultad = int(input("\n👉 Opción: "))
-        
-        if 3 < dificultad or 1 > dificultad:
-            print("\n Opción invalida ❌")
-            continue
+            print("\nSeleccione una dificultad:\n")
+            print("1️⃣  Fácil   (1 - 50)")
+            print("2️⃣  Normal  (1 - 100)")
+            print("3️⃣  Difícil (1 - 500)")
+            
+            dificultad = int(input("\n👉 Opción: "))
+            
+            if 3 < dificultad or 1 > dificultad:
+                print("\n Opción invalida ❌")
+                continue
+            else:
+                break
 
-    except ValueError:
-        print("\n Error ❌ : Ingrese un número nuevamente")
+        except ValueError:
+            print("\n Error ❌ : Ingrese un número nuevamente")
+        
 
     if dificultad == 1:
         maximo = 50
